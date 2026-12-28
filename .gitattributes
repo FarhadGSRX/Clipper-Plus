@@ -1,0 +1,2 @@
+# Check every text file out with LF, as upstream commits them
+* text=auto eol=lf
