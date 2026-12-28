@@ -24,7 +24,13 @@ Last Updated: 2026-12-28
 
 One 1440p frame of a cartoon was 170 KB as JPEG and 1,074 KB as PNG. Forcing VuMedi to 720p was tried once and hadn't switched after 5 seconds.
 
-**Not tested:** the embedded YouTube player that Reader view uses, whether Reader view keeps VuMedi's video at all, and whether Chrome remembers an extension's permission to write to a folder.
+**Probes, in a throwaway Chrome 159 profile with a made-up vault:**
+
+- **Chrome can remember the folder permission.** After "Allow on every visit", the extension's background worker still wrote files after a browser restart, with none of its pages open. A plain "Allow" ends when the last extension page closes. "Allow on every visit" wasn't offered at first: it came on the third visit in our test, after a visit that had ended with access granted.
+- **Chrome refuses some folders,** `AppData` among them.
+- **Reader view's YouTube player can be reached.** It's an embedded player in its own frame. After a click it played at 1280×720 and offered up to 2160p. Autoplay stalled, and it stalled in the same embed on a plain page too, so that isn't Reader view's fault.
+
+**Not tested:** whether Reader view keeps VuMedi's video at all.
 
 ## What fg decided (2026-12-28)
 
@@ -49,7 +55,7 @@ One 1440p frame of a cartoon was 170 KB as JPEG and 1,074 KB as PNG. Forcing VuM
 
 ## Order of work
 
-1. Probe the three untested points. The folder permission comes first, because it could change the design.
+1. ~~Probe the folder permission and Reader view's YouTube player.~~ Done.
 2. YouTube in Open in page, from button to image in a test vault.
 3. The same in Reader view.
 4. VuMedi, with its captions read into the transcript.
