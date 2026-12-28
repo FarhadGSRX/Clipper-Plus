@@ -16,7 +16,11 @@ npm test
 npm run build
 ```
 
-Baseline on unchanged 0.1.4: not run yet (due 2026-12-28 after 08:00).
+Baseline on unchanged 0.1.4 (`8270288`), Windows, 2026-12-28:
+
+- **Typecheck and build pass,** and the build leaves `git status` clean. The build takes about 30 s.
+- **Tests: 518 of 519 pass,** in about 22 s. One fails every time: `popup.test.ts`, "uses source cue intervals and keeps progress visible during original-subtitle diarization". It expects no `original_transcript` in the request, and the code sends one. We haven't worked out which of the two is wrong. A second failure is ours.
+- **`npm audit`: 8 warnings,** 5 of them in packages the extension itself uses. The critical one is vite's development server, which these commands don't start. Nothing changed for them.
 
 - The build goes to `extension/dist_chromium/`, which git ignores. To try it, open `chrome://extensions` or `edge://extensions`, turn on Developer mode, choose Load unpacked and pick that folder.
 - The Python tests need the environment that `setup/start_engine.bat` creates, so they wait for fg's OK to run it.
