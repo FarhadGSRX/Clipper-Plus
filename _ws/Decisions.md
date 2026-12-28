@@ -7,6 +7,16 @@ Last Updated: 2026-12-28
 
 > Append-only, reverse-chron. Each entry: date · decision · rationale · alternatives rejected.
 
+## 2026-12-28 · Video screenshots are written straight into the vault folder
+
+**Decision.** fg gives the extension write access to his vault folder once. When a note is saved, the extension adds each screenshot to `_img/` beside it, under a unique name. It only ever adds new image files. A click puts the image under the transcript line being spoken, and Shift+click puts it at the cursor. fg agreed to both.
+
+**Rationale.** The `obsidian://` link that creates a note can't carry files, and this way needs no plugin or engine. The comparison is in [[Code/Clipper-Plus/_ws/notes/2026-12-28 Video Screenshots|Video Screenshots]].
+
+**Alternatives rejected.** The Downloads folder, the Windows engine, an Obsidian plugin that accepts files, and images inside the note's text.
+
+**Consequences.** It depends on Chrome remembering the folder permission for an extension, which isn't tested yet. If it doesn't, look at this again.
+
 ## 2026-12-28 · The official starting point is `6d56d61`
 
 **Decision.** Comparisons and merges with the official clipper use its commit `6d56d61` (2026-09-22) as the shared starting point.
